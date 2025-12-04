@@ -1,0 +1,151 @@
+#include <stdio.h>
+#include <unistd.h>   // for usleep()
+
+void typingEffect(char text[]) {
+    for (int i = 0; text[i] != '\0'; i++) {
+        printf("%c", text[i]);
+        fflush(stdout);
+        usleep(35000);   // typing delay
+    }
+    printf("\n");
+}
+
+void loadingBar() {
+    printf("\nLoading Interactive Lesson...\n");
+
+    for (int i = 0; i <= 20; i++) {
+        printf("\r[");
+        for (int j = 0; j < i; j++) printf("#");
+        for (int j = i; j < 20; j++) printf("-");
+        
+        printf("] %d%%", i * 5);
+        fflush(stdout);
+        usleep(70000);
+    }
+    printf("\nLesson Loaded Successfully!\n\n");
+}
+
+void showNotes(int topic) {
+    printf("\n====================================\n");
+
+    switch (topic) {
+
+        case 1:
+            typingEffect("📘 Topic 1: Variables in C");
+            typingEffect("- Variables store data in memory.");
+            typingEffect("- Must be declared before use.");
+            typingEffect("- Common types: int, float, double, char.");
+            typingEffect("- Variable names can't begin with digits.");
+            typingEffect("- Keywords cannot be used as variable names.");
+            typingEffect("- Example: int age = 20;");
+            typingEffect("- Memory size depends on variable data type.");
+            break;
+
+        case 2:
+            typingEffect("📘 Topic 2: Data Types in C");
+            typingEffect("- Data types tell the type of data stored.");
+            typingEffect("- Basic: int, float, char, double.");
+            typingEffect("- Derived: arrays, pointers, structures.");
+            typingEffect("- void is used when no value is returned.");
+            typingEffect("- int uses 2–4 bytes, char uses 1 byte.");
+            typingEffect("- float stores decimal values up to 6 digits.");
+            typingEffect("- Used to control memory usage.");
+            break;
+
+        case 3:
+            typingEffect("📘 Topic 3: Loops in C");
+            typingEffect("- Loops repeat code multiple times.");
+            typingEffect("- Types: for, while, do-while.");
+            typingEffect("- for: best when iterations are known.");
+            typingEffect("- while: checks condition first.");
+            typingEffect("- do-while: runs at least once.");
+            typingEffect("- Loops reduce repetitive code.");
+            typingEffect("- Example: for(int i=1;i<=5;i++){}");
+            break;
+
+        case 4:
+            typingEffect("📘 Topic 4: Conditional Statements");
+            typingEffect("- Used for decision-making.");
+            typingEffect("- if executes when a condition is true.");
+            typingEffect("- else executes when if is false.");
+            typingEffect("- else-if handles multiple checks.");
+            typingEffect("- switch is used for menu-like choices.");
+            typingEffect("- Conditions use >, <, ==, !=, >=, <=.");
+            typingEffect("- Example: if(age >= 18) {}");
+            break;
+
+        case 5:
+            typingEffect("📘 Topic 5: Functions in C");
+            typingEffect("- Functions are reusable code blocks.");
+            typingEffect("- Helps make code modular.");
+            typingEffect("- Has return type, name, and parameters.");
+            typingEffect("- Library functions: printf(), scanf().");
+            typingEffect("- User-defined functions made by programmer.");
+            typingEffect("- return keyword returns a value.");
+            typingEffect("- main() is also a function.");
+            break;
+
+        case 6:
+            typingEffect("📘 Topic 6: Arrays in C");
+            typingEffect("- Array stores multiple values of same type.");
+            typingEffect("- Uses continuous memory locations.");
+            typingEffect("- Index starts from 0.");
+            typingEffect("- Example: int a[5] = {1,2,3,4,5};");
+            typingEffect("- Useful for handling lists of data.");
+            typingEffect("- Works with loops for easy access.");
+            typingEffect("- Supports 1D, 2D and multi-dimensional arrays.");
+            break;
+
+        case 7:
+            typingEffect("📘 Topic 7: Strings in C");
+            typingEffect("- A string is an array of characters.");
+            typingEffect("- Ends with a null character '\\0'.");
+            typingEffect("- Example: char name[] = \"Rahul\";");
+            typingEffect("- Can be scanned using gets() or fgets().");
+            typingEffect("- Common string functions: strlen, strcpy, strcmp.");
+            typingEffect("- Strings are stored as char arrays.");
+            typingEffect("- Used for names, messages, sentences.");
+            break;
+
+        case 8:
+            typingEffect("📘 Topic 8: Pointers in C");
+            typingEffect("- Pointer stores memory address of a variable.");
+            typingEffect("- Declared using * symbol.");
+            typingEffect("- Example: int *ptr = &num;");
+            typingEffect("- & gives address, * gives value at address.");
+            typingEffect("- Used for dynamic memory, arrays, strings.");
+            typingEffect("- Very powerful concept in C programming.");
+            typingEffect("- Important in data structures and memory handling.");
+            break;
+
+        default:
+            typingEffect("❌ Invalid topic number. Please try again.");
+    }
+
+    printf("====================================\n");
+}
+
+int main() {
+    int topic;
+
+    typingEffect("Welcome to the Interactive C Learning Notes!");
+    loadingBar();
+
+    printf("Choose a topic to view notes:\n");
+    printf("1. Variables\n");
+    printf("2. Data Types\n");
+    printf("3. Loops\n");
+    printf("4. Conditional Statements\n");
+    printf("5. Functions\n");
+    printf("6. Arrays\n");
+    printf("7. Strings\n");
+    printf("8. Pointers\n");
+    printf("Enter topic number: ");
+    scanf("%d", &topic);
+
+    showNotes(topic);
+
+    typingEffect("\nThank you for learning with Interactive Notes!");
+
+    return 0;
+}
